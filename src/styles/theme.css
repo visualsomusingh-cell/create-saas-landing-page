@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  --color-primary-teal: #14B8A6;
+  --color-primary-cyan: #22D3EE;
+  --color-accent-coral: #F43F5E;
+  --color-accent-ember: #F97316;
+  --color-bg-navy: #0A0F1A;
+  --color-surface: #111827; /* slightly lighter navy for cards */
+  --color-surface-hover: #1F2937;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#14B8A6] to-[#22D3EE];
+  }
+  
+  .text-gradient-warm {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#F43F5E] to-[#F97316];
+  }
+  
+  .text-gradient-mixed {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#14B8A6] to-[#F43F5E];
+  }
+
+  .bg-dot-pattern {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .glass-card {
+    @apply bg-[#111827]/80 backdrop-blur-md border border-white/10 shadow-2xl;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
